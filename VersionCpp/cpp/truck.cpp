@@ -19,7 +19,8 @@ namespace logistics
     Truck::Truck(Truck&& other) noexcept
         : BaseVehicle{ std::move(other) }
         , m_axles{ other.m_axles }
-    {
+        , m_policy{std::move(other.m_policy)}
+        {
         other.m_axles = 0;
         std::cout << "[Truck] move constructor: id=" << GetId() << "\n";
     }
@@ -30,6 +31,7 @@ namespace logistics
         {
             BaseVehicle::operator=(std::move(other));
             m_axles = other.m_axles;
+            m_policy = std::move(other.m_policy);
             other.m_axles = 0;
         }
         return *this;
