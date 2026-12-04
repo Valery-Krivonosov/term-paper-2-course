@@ -44,6 +44,11 @@ namespace logistics
 
 		virtual ~BaseVehicle() noexcept;
 
+		[[nodiscard]] bool operator==(const BaseVehicle& other) const 
+		{
+			return m_plateNumber == other.m_plateNumber;
+		}
+
 		[[nodiscard]] virtual std::string GetType() const = 0;
 
 		[[nodiscard]] virtual bool PassInspection() const = 0;
@@ -97,4 +102,7 @@ namespace logistics
 			m_state = state;
 		}
 	};
+
+std::ostream& operator<<(std::ostream& out, const BaseVehicle& item);
+
 }

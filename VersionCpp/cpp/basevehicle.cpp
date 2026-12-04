@@ -108,4 +108,9 @@ namespace logistics
 	{
 		return Header();
 	}
+
+	std::ostream& operator<<(std::ostream& out, const BaseVehicle& item) 
+	{
+		return out << item.Describe();
+	}
 }
