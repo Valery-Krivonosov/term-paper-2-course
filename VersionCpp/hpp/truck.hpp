@@ -17,6 +17,10 @@ namespace logistics
         Truck(std::string_view plateNumber, double capacity, int axles, int year,
                 std::unique_ptr<ICargoPolicy> policy);
 
+        Truck(std::string_view plateNumber, double capacity, int axles, int year)
+            : Truck(plateNumber, capacity, axles, year, std::make_unique<StandardCargoPolicy>())
+        {}
+
         Truck(const Truck&)                 = delete;
         Truck& operator=(const Truck&)      = delete;
         Truck(Truck&& other) noexcept;
