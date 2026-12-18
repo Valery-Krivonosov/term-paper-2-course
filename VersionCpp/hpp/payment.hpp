@@ -35,7 +35,7 @@ namespace logistics
     template <typename... Handlers>
     Overloaded(Handlers...) -> Overloaded<Handlers...>;
 
-    std::ostream& operator<<(std::ostream& out, const Payment& payment)
+    inline std::ostream& operator<<(std::ostream& out, const Payment& payment)
     {
         std::visit(Overloaded{
             [&out](const Cash& cash) { out << "наличными " << cash.amount; },
@@ -45,7 +45,7 @@ namespace logistics
         return out;
     }
 
-    [[nodiscard]] Money Received(const Payment& payment)
+    [[nodiscard]] inline Money Received(const Payment& payment)
     {
         return std::visit([](const auto& concrete) -> Money {
             if constexpr (requires { concrete.amount; })

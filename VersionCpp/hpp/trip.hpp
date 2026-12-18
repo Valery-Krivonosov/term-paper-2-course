@@ -19,7 +19,7 @@ namespace logistics {
         [[nodiscard]] bool operator==(const Trip&) const = default;
     };
 
-    std::ostream& operator<<(std::ostream& out, const Trip& trip)
+    inline std::ostream& operator<<(std::ostream& out, const Trip& trip)
     {
         return out <<"рейс заказа #" << trip.orderId
                     << " [" << trip.plateNumber << "] " << trip.destination
