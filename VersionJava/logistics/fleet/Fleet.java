@@ -26,13 +26,7 @@ public class Fleet<T extends Assignable> {
     }
 
     public int countAvailable() {
-        int count = 0;
-        for (T item : items) {
-            if (item.isAvailable()) {
-                ++count;
-            }
-        }
-        return count;
+        return (int) items.stream().filter(Assignable::isAvailable).count();
     }
 
     public List<T> releaseAll() {
