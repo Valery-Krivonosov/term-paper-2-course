@@ -16,20 +16,20 @@ public final class Algorithms {
     }
 
     public static BaseVehicle find(List<? extends BaseVehicle> fleet, String plateNumber) {
-        for (BaseVehicle v : fleet) {
-            if (v.getPlateNumber().equals(plateNumber)) {
-                return v;
-            }
-        }
-        return null;
+        return fleet.stream()
+                .filter(vehicle -> vehicle.getPlateNumber().equals(plateNumber))
+                .findFirst()
+                .orElse(null);
     }
 
     public static BaseVehicle find(List<? extends BaseVehicle> fleet, int id) {
-        for (BaseVehicle v : fleet) {
-            if (v.getId() == id) {
-                return v;
-            }
-        }
-        return null;
+        return fleet.stream()
+                .filter(vehicle -> vehicle.getId() == id)
+                .findFirst()
+                .orElse(null);
+    }
+
+    public static <T> void printAll(Iterable<? extends T> container) {
+        container.forEach(element -> System.out.println("  " + element));
     }
 }
