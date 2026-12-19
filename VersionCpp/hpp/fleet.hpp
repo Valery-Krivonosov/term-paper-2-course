@@ -2,6 +2,8 @@
 
 #include "iassignable.hpp"
 
+#include <algorithm>
+#include <iterator>
 #include <concepts>
 #include <memory>
 #include <string>
@@ -36,15 +38,9 @@ namespace logistics
 
         [[nodiscard]] std::size_t CountAvailable() const
         {
-            std::size_t count = 0;
-            for (const auto& item : m_items)
-            {
-                if (item->IsAvailable())
-                {
-                    ++count;
-                }
-            }
-            return count;
+            return std::dynamic_cast<std::size_t>(std::ranges::count_if(
+                m_items, [](const auto& item) {return item->IsAvailable();}
+            ));
         }
 
         T& operator[](std::size_t index)
@@ -66,10 +62,8 @@ namespace logistics
         requires std::derived_from<U, T>
         void TakeAll(Fleet<U>& other)
         {
-            for (auto& item : other.ReleaseAll())
-            {
-                m_items.push_back(std::move(item));
-            }
+            auto released = other.ReleaseAll();
+            std::ranges::move(released, std::back_inserter(m_items));
         }
 
         [[nodiscard]] const std::string& GetName() const

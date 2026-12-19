@@ -24,25 +24,17 @@ namespace logistics
 
     [[nodiscard]] inline const BaseVehicle* Find(const VehicleList& fleet, std::string_view plateNumber)
     {
-        for (const auto& v : fleet)
-        {
-            if (v->GetPlateNumber() == plateNumber)
-            {
-                return v.get();
-            }
-        }
-        return nullptr;
+        const auto rez = std::ranges::find_if(fleet, [plateNumber](const auto& vehicle) {
+            return vehicle->GetPlateNumber() == plateNumber;
+        });
+        return rez == fleet.end() ? nullptr : rez->get();
     }
 
     [[nodiscard]] inline const BaseVehicle* Find(const VehicleList& fleet, std::uint64_t id)
     {
-        for (const auto& v : fleet)
-        {
-            if (v->GetId() == id)
-            {
-                return v.get();
-            }
-        }
-        return nullptr;
+        const auto rez = std::ranges::find_if(fleet, [id](const auto& vehicle) {
+            return vehicle->GetId() == id;
+        });
+        return rez == fleet.end() ? nullptr : rez->get();
     }
 }
