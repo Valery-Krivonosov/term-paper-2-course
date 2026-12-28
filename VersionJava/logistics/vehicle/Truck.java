@@ -28,14 +28,9 @@ public class Truck extends BaseVehicle implements Assignable {
     }
 
     @Override
-    public boolean passInspection() {
-        if (getState() == State.IN_REPAIR) return false;
-        return (year >= 2015) && (axles >= 3);
-    }
-
-    @Override
     public String describe() {
-        return super.describe() + ", Осей: " + axles + ", Год: " + year;
+        return super.describe() + ", Осей: " + axles
+                + ", Допуск груза: " + (policy != null ? policy.name() : "не задан");
     }
 
     @Override 
@@ -46,6 +41,11 @@ public class Truck extends BaseVehicle implements Assignable {
     @Override
     public BaseVehicle cloneVehicle() {
         return new Truck(this);
+    }
+
+    @Override
+    public boolean canCarry(Cargo cargo) {
+        return policy != null && policy.accepts(cargo, getCapacity());
     }
 
     @Override
