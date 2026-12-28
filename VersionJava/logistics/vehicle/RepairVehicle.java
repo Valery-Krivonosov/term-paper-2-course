@@ -4,7 +4,6 @@ public class RepairVehicle extends BaseVehicle {
     public RepairVehicle(String plateNumber, double capacity, int year) {
         super(plateNumber, capacity, year);
         setState(State.IN_REPAIR);
-        System.out.println("[RepairVehicle] constructor: id=" + getId());
     }
 
     @Override 

@@ -11,13 +11,11 @@ public final class Van extends BaseVehicle implements Assignable {
     public Van(String plateNumber, double capacity, int year, double volume) {
         super(plateNumber, capacity, year);
         this.volume = volume;
-        System.out.println("[Van] constructor: " + getType() + " id=" + getId());
     }
 
     public Van(Van other) {
         super(other);
         this.volume = other.volume;
-        System.out.println("[Van] copy constructor: id=" + getId());
     }
 
     @Override

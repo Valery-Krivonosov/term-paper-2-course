@@ -27,7 +27,6 @@ public abstract class BaseVehicle implements Comparable<BaseVehicle>{
         this.id = generateId(capacity);
         this.state = State.AVAILABLE;
         this.docs = "Пусто";
-        System.out.println("[BaseVehicle] constructor: id=" + id);
     }
 
     public BaseVehicle(BaseVehicle other) {
@@ -37,7 +36,6 @@ public abstract class BaseVehicle implements Comparable<BaseVehicle>{
         this.id = other.id;
         this.state = other.state;
         this.docs = other.docs; 
-        System.out.println("[BaseVehicle] copy constructor: id=" + id);
     }
 
     private static int generateId(double capacity) {

@@ -14,14 +14,12 @@ public class Truck extends BaseVehicle implements Assignable {
         super(plateNumber, capacity, year);
         this.axles = axles;
         this.policy = policy;
-        System.out.println("[Truck] constructor: " + getType() + " id=" + getId());
     }
 
     public Truck(Truck other) {
         super(other);
         this.axles = other.axles;
         this.policy = other.policy;
-        System.out.println("[Truck] copy constructor: id=" + getId());
     }
 
     @Override
