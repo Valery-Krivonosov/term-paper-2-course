@@ -1,0 +1,406 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="OpenCode draw.io generator" version="33.0.9" type="device" compressed="false">
+  <diagram id="class-model-core" name="Лист 1. Основная модель">
+    <mxGraphModel dx="1654" dy="1169" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0" background="#ffffff">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+        <mxCell id="cls-fleet" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:328px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Fleet&amp;lt;T extends BaseVehicle&amp;gt;&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- name: String&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ add(item: T): void&lt;br&gt;+ takeAll(other: Fleet&amp;lt;U extends T&amp;gt;): void&lt;br&gt;+ countAvailable(): int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="135" y="40" width="330" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-service" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:518px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;LogisticsService&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- received: Money&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ registerOrder(weightKg: double, destination: String,&lt;br&gt;&amp;nbsp;&amp;nbsp;urgent: boolean, days: int): Order&lt;br&gt;+ startTransit(orderId: long): void&lt;br&gt;+ deliverOrder(orderId: long, payment: Payment): Money&lt;br&gt;+ cancelOrder(orderId: long): void&lt;br&gt;+ addTruck(plate: String, capacity: double, axles: int,&lt;br&gt;&amp;nbsp;&amp;nbsp;year: int, urgentPolicy: boolean): void&lt;br&gt;+ addVan(plate: String, capacity: double, year: int,&lt;br&gt;&amp;nbsp;&amp;nbsp;volume: double): void&lt;br&gt;+ sendVehicleToInspection(plate: String): void&lt;br&gt;+ returnVehicleFromInspection(plate: String): void&lt;br&gt;+ addDriver(fullName: String): void&lt;br&gt;+ sendDriverToRest(driverId: long): void&lt;br&gt;+ returnDriverToWork(driverId: long): void&lt;br&gt;+ setSurcharge(destination: String, surcharge: Money): void&lt;br&gt;+ removeSurcharge(destination: String): boolean&lt;br&gt;+ pruneSmallSurcharges(minimum: Money): int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="550" y="40" width="520" height="390" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-dispatcher" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:428px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Dispatcher&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- surcharges: Map&amp;lt;String, Money&amp;gt;&lt;br&gt;- pickStrategy: PickStrategy&lt;br&gt;- heavyThresholdKg: double = 5000&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ enqueue(trip: Trip): void&lt;br&gt;+ complete(orderId: long): void&lt;br&gt;+ removeQueued(trip: Trip): boolean&lt;br&gt;+ setSurcharge(dest: String, surcharge: Money): void&lt;br&gt;+ removeSurcharge(dest: String): boolean&lt;br&gt;+ surchargeFor(dest: String): Money&lt;br&gt;+ pruneSmallSurcharges(minimum: Money): int&lt;br&gt;+ pickVehicle(fleet: List&amp;lt;BaseVehicle&amp;gt;, cargo: Cargo,&lt;br&gt;&amp;nbsp;&amp;nbsp;urgent: boolean): BaseVehicle&lt;br&gt;+ archivedTotal(): Money&lt;br&gt;+ heaviestArchived(): Optional&amp;lt;Trip&amp;gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1190" y="40" width="430" height="330" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-basevehicle" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:328px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«abstract»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;font-style:italic;&quot;&gt;BaseVehicle&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;# plateNumber: String&lt;br&gt;# capacity: double&lt;br&gt;# year: int&lt;br&gt;- state: VehicleState = AVAILABLE&lt;br&gt;- inspectionPassed: boolean = true&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ describe(): String&lt;br&gt;+ passInspection(): boolean&lt;br&gt;&lt;i&gt;+ cloneVehicle(): BaseVehicle {abstract}&lt;/i&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="135" y="250" width="330" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-truck" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:248px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Truck&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- axles: int&lt;br&gt;- policy: CargoPolicy&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ canCarry(cargo: Cargo): boolean&lt;br&gt;+ canTake(cargo: Cargo): boolean&lt;br&gt;+ describe(): String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="10" y="580" width="250" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-van" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:248px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Van&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- volume: double&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ canCarry(cargo: Cargo): boolean&lt;br&gt;+ canTake(cargo: Cargo): boolean&lt;br&gt;+ describe(): String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="275" y="580" width="250" height="150" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-repair" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:228px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;RepairVehicle&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ passInspection(): boolean&lt;br&gt;+ describe(): String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="540" y="580" width="230" height="105" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-assignable" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:298px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«interface»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Assignable&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ canCarry(cargo: Cargo): boolean&lt;br&gt;+ canTake(cargo: Cargo): boolean&lt;br&gt;+ assignTo(orderId: long): void&lt;br&gt;+ completeTrip(): void&lt;br&gt;+ isAvailable(): boolean&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="300" y="770" width="300" height="170" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-order" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:298px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Order&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- id: long&lt;br&gt;- urgent: boolean&lt;br&gt;- state: OrderState = CREATED&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ assignDriver(driver: Driver): void&lt;br&gt;+ releaseDriver(): void&lt;br&gt;+ startTransit(): void&lt;br&gt;+ deliver(): void&lt;br&gt;+ cancel(): void&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="790" y="500" width="300" height="220" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-driver" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:258px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Driver&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- id: long&lt;br&gt;- fullName: String&lt;br&gt;- state: DriverState = AVAILABLE&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ isAvailable(): boolean&lt;br&gt;+ goToRest(): void&lt;br&gt;+ finishTrip(): void&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1180" y="500" width="260" height="175" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-cargo" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:238px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Cargo&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- weightKg: double&lt;br&gt;- destination: String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="830" y="820" width="240" height="95" as="geometry" />
+        </mxCell>
+        <mxCell id="cls-trip" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:258px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«record»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Trip&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ orderId: long&lt;br&gt;+ plateNumber: String&lt;br&gt;+ destination: String&lt;br&gt;+ weightKg: double&lt;br&gt;+ urgent: boolean&lt;br&gt;+ completed: boolean&lt;br&gt;+ cost: Money&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ completedCopy(): Trip&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+          <mxGeometry x="1350" y="720" width="260" height="230" as="geometry" />
+        </mxCell>
+        <mxCell id="e-gen-truck" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-truck" target="cls-basevehicle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="135" y="545" />
+              <mxPoint x="300" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gen-van" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-van" target="cls-basevehicle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="400" y="545" />
+              <mxPoint x="300" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-gen-repair" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-repair" target="cls-basevehicle">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="655" y="545" />
+              <mxPoint x="300" y="545" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-real-truck" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.6;exitY=1;exitDx=0;exitDy=0;entryX=0.217;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-truck" target="cls-assignable">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="160" y="755" />
+              <mxPoint x="365" y="755" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-real-van" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.82;exitY=1;exitDx=0;exitDy=0;entryX=0.6;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-van" target="cls-assignable">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-service-fleet" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=0;exitY=0.154;exitDx=0;exitDy=0;entryX=1;entryY=0.4;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-service" target="cls-fleet">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-service-fleet-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-fleet">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-fleet-l2" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-fleet">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-fleet-l3" value="автопарк" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-fleet">
+          <mxGeometry x="0.45" relative="1" as="geometry">
+            <mxPoint x="0" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-dispatcher" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.154;exitDx=0;exitDy=0;entryX=0;entryY=0.182;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-service" target="cls-dispatcher">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-service-dispatcher-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-dispatcher">
+          <mxGeometry x="-0.8" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-dispatcher-l2" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-dispatcher">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-dispatcher-l3" value="диспетчер" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-dispatcher">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-order" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=0.673;exitY=1;exitDx=0;exitDy=0;entryX=0.367;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-service" target="cls-order">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-service-order-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-order">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-order-l2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-order">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-order-l3" value="заказы" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-order">
+          <mxGeometry x="0.42" relative="1" as="geometry">
+            <mxPoint x="-44" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-driver" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=0.962;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-service" target="cls-driver">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1050" y="468" />
+              <mxPoint x="1310" y="468" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-driver-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-driver">
+          <mxGeometry x="-0.86" relative="1" as="geometry">
+            <mxPoint x="-14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-driver-l2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-driver">
+          <mxGeometry x="0.74" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-service-driver-l3" value="водители" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-service-driver">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-fleet-base" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-fleet" target="cls-basevehicle">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-fleet-base-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-fleet-base">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-fleet-base-l2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-fleet-base">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-fleet-base-l3" value="транспорт" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-fleet-base">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-48" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-order-cargo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=0.533;exitY=1;exitDx=0;exitDy=0;entryX=0.5;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-order" target="cls-cargo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-order-cargo-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-order-cargo">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-order-cargo-l2" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-order-cargo">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-order-cargo-l3" value="груз" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-order-cargo">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="-34" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-dispatcher-trip" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;startArrow=diamond;startFill=1;startSize=12;endArrow=none;strokeColor=#555555;strokeWidth=1.2;exitX=0.64;exitY=1;exitDx=0;exitDy=0;entryX=0.442;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-dispatcher" target="cls-trip">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-comp-dispatcher-trip-l1" value="1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-dispatcher-trip">
+          <mxGeometry x="-0.88" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-dispatcher-trip-l2" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-dispatcher-trip">
+          <mxGeometry x="0.8" relative="1" as="geometry">
+            <mxPoint x="14" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-comp-dispatcher-trip-l3" value="рейсы" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-comp-dispatcher-trip">
+          <mxGeometry x="0.1" relative="1" as="geometry">
+            <mxPoint x="44" y="0" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-assoc-order-driver" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;endArrow=open;endFill=0;endSize=10;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.405;exitDx=0;exitDy=0;entryX=0;entryY=0.515;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-order" target="cls-driver">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-assoc-order-driver-l1" value="0..*" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-assoc-order-driver">
+          <mxGeometry x="-0.78" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-assoc-order-driver-l2" value="0..1" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-assoc-order-driver">
+          <mxGeometry x="0.82" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-assoc-order-driver-l3" value="водитель" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-assoc-order-driver">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e-dep-assignable-cargo" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;endSize=10;strokeColor=#555555;strokeWidth=1.2;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.368;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-assignable" target="cls-cargo">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+        <mxCell id="e-dep-assignable-cargo-l1" value="«использует»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-dep-assignable-cargo">
+          <mxGeometry x="0" relative="1" as="geometry">
+            <mxPoint x="0" y="-12" as="offset" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-order-state" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{CREATED → ASSIGNED →&lt;br&gt;IN_TRANSIT → DELIVERED;&lt;br&gt;CANCELLED - из первых трёх}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="555" y="450" width="220" height="64" as="geometry" />
+        </mxCell>
+        <mxCell id="e-note-order-state" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="775" y="472" as="sourcePoint" />
+            <mxPoint x="790" y="535" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-cargo" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{weightKg ≥ 0;&lt;br&gt;destination не пуст}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="817" width="190" height="50" as="geometry" />
+        </mxCell>
+        <mxCell id="e-note-cargo" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1070" y="858" as="sourcePoint" />
+            <mxPoint x="1100" y="840" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-capacity" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{Truck: capacity &amp;gt; 5 т;&lt;br&gt;Van: 0 &amp;lt; capacity ≤ 5 т}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="20" y="980" width="290" height="48" as="geometry" />
+        </mxCell>
+        <mxCell id="e-note-capacity" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="60" y="730" as="sourcePoint" />
+            <mxPoint x="60" y="980" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-trip" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{Trip - неизменяемая&lt;br&gt;запись-снимок рейса:&lt;br&gt;orderId и plateNumber&lt;br&gt;фиксируются на момент рейса}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1100" y="690" width="225" height="78" as="geometry" />
+        </mxCell>
+        <mxCell id="e-note-trip" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1325" y="735" as="sourcePoint" />
+            <mxPoint x="1350" y="752" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="note-dispatcher" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;PickStrategy: pick(fleet, cargo, urgent): BaseVehicle&lt;br&gt;{weightKg ≥ 5000 - тяжёлый рейс}&lt;br&gt;{обычный заказ - минимальная достаточная&lt;br&gt;грузоподъёмность, срочный - максимальная}&lt;br&gt;{в очереди срочные рейсы раньше обычных}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+          <mxGeometry x="1080" y="975" width="520" height="100" as="geometry" />
+        </mxCell>
+        <mxCell id="e-note-dispatcher" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+          <mxGeometry relative="1" as="geometry">
+            <mxPoint x="1620" y="370" as="sourcePoint" />
+            <mxPoint x="1600" y="1025" as="targetPoint" />
+            <Array as="points">
+              <mxPoint x="1634" y="370" />
+              <mxPoint x="1634" y="1025" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+<diagram id="class-model-payments" name="Лист 2. Допуск груза, оплата и тарифы">
+  <mxGraphModel dx="1654" dy="1169" grid="0" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1654" pageHeight="1169" math="0" shadow="0" background="#ffffff">
+    <root>
+      <mxCell id="0" />
+      <mxCell id="1" parent="0" />
+      <mxCell id="cls-cargopolicy" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:418px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«interface»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;CargoPolicy&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ accepts(cargo: Cargo, capacityTons: double): boolean&lt;br&gt;+ name(): String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="190" y="180.0" width="420" height="125" as="geometry" />
+      </mxCell>
+      <mxCell id="cls-standardpolicy" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:318px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;StandardCargoPolicy&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ accepts(cargo: Cargo,&lt;br&gt;&amp;nbsp;&amp;nbsp;capacityTons: double): boolean&lt;br&gt;+ name(): String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="60" y="470.0" width="320" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="cls-urgentpolicy" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:338px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;UrgentCargoPolicy&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ accepts(cargo: Cargo,&lt;br&gt;&amp;nbsp;&amp;nbsp;capacityTons: double): boolean&lt;br&gt;+ name(): String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="400" y="470.0" width="340" height="120" as="geometry" />
+      </mxCell>
+      <mxCell id="e-real-standard" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-standardpolicy" target="cls-cargopolicy">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="220" y="395.0" />
+            <mxPoint x="400" y="395.0" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e-real-urgent" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-urgentpolicy" target="cls-cargopolicy">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="570" y="395.0" />
+            <mxPoint x="400" y="395.0" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="note-standard" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{weightKg ≤ capacityTons × 1000}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxGeometry x="60" y="615.0" width="310" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="e-note-standard" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+        <mxGeometry relative="1" as="geometry">
+          <mxPoint x="220" y="590.0" as="sourcePoint" />
+          <mxPoint x="220" y="615.0" as="targetPoint" />
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="note-urgent" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{weightKg ≤ capacityTons × 1000 × 1,10}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxGeometry x="400" y="615.0" width="360" height="40" as="geometry" />
+      </mxCell>
+      <mxCell id="e-note-urgent" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+        <mxGeometry relative="1" as="geometry">
+          <mxPoint x="570" y="590.0" as="sourcePoint" />
+          <mxPoint x="570" y="615.0" as="targetPoint" />
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="cls-payment" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:398px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«sealed interface»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Payment&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;&lt;u&gt;+ describe(payment: Payment): String&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ received(payment: Payment): Money&lt;/u&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="1120" y="180.0" width="400" height="130" as="geometry" />
+      </mxCell>
+      <mxCell id="cls-cash" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:238px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«record»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Cash&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ amount: Money&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="840" y="500.0" width="240" height="100" as="geometry" />
+      </mxCell>
+      <mxCell id="cls-card" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:278px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«record»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Card&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ amount: Money&lt;br&gt;+ lastDigits: String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="1110" y="500.0" width="280" height="115" as="geometry" />
+      </mxCell>
+      <mxCell id="cls-waiver" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:208px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«record»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Waiver&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;+ reason: String&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="1420" y="500.0" width="210" height="100" as="geometry" />
+      </mxCell>
+      <mxCell id="e-real-cash" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.15;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-cash" target="cls-payment">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="960" y="430.0" />
+            <mxPoint x="1180" y="430.0" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e-real-card" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.325;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-card" target="cls-payment">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="e-real-waiver" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=block;endFill=0;endSize=12;strokeColor=#555555;strokeWidth=1.2;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.85;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-waiver" target="cls-payment">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="1525" y="430.0" />
+            <mxPoint x="1460" y="430.0" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="note-card" value="&lt;div style=&quot;text-align:left;font-size:12.5px;line-height:1.22;font-family:Helvetica, Arial, sans-serif;color:#222222;&quot;&gt;{lastDigits: 4 цифры}&lt;/div&gt;" style="shape=note;whiteSpace=wrap;html=1;backgroundOutline=1;darkOpacity=0.05;size=12;align=left;verticalAlign=top;spacingLeft=7;spacingRight=5;spacingTop=5;fontSize=12.5;fillColor=#fffbe6;strokeColor=#c9b45c;strokeWidth=1.1;fontFamily=Helvetica;" vertex="1" parent="1">
+        <mxGeometry x="1100" y="645.0" width="210" height="38" as="geometry" />
+      </mxCell>
+      <mxCell id="e-note-card" value="" style="edgeStyle=none;html=1;dashed=1;dashPattern=3 3;endArrow=none;startArrow=none;strokeColor=#777777;strokeWidth=1;" edge="1" parent="1">
+        <mxGeometry relative="1" as="geometry">
+          <mxPoint x="1180" y="615.0" as="sourcePoint" />
+          <mxPoint x="1180" y="645.0" as="targetPoint" />
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="cls-money" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:348px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:10.5px;color:#555555;&quot;&gt;«record»&lt;/div&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Money&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;- kopecks: long&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;&lt;u&gt;+ of(rubles: long): Money&lt;/u&gt;&lt;br&gt;+ plus(other: Money): Money&lt;br&gt;+ times(count: int): Money&lt;br&gt;+ compareTo(other: Money): int&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="860" y="760.0" width="350" height="180" as="geometry" />
+      </mxCell>
+      <mxCell id="cls-tariffs" value="&lt;div style=&quot;text-align:left;font-size:14.5px;line-height:1.26;padding:0;width:308px;font-family:Helvetica, Arial, sans-serif;color:#111111;&quot;&gt;&lt;div style=&quot;text-align:center;line-height:1.15;padding:2px 7px;&quot;&gt;&lt;div style=&quot;font-size:17px;font-weight:700;&quot;&gt;Tariffs&lt;/div&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;&lt;u&gt;+ DAILY_RATE: Money[2] = {100, 250}&lt;/u&gt;&lt;/div&gt;&lt;div style=&quot;border-top:1px solid #777777;padding:3px 7px 2px 7px;&quot;&gt;&lt;u&gt;+ dailyRate(urgent: boolean): Money&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ tripCost(trip: Trip, days: int): Money&lt;/u&gt;&lt;br&gt;&lt;u&gt;+ total(amounts: List&amp;lt;Money&amp;gt;): Money&lt;/u&gt;&lt;/div&gt;&lt;/div&gt;" style="rounded=0;whiteSpace=wrap;html=1;verticalAlign=top;align=left;spacing=0;shadow=0;fillColor=#ffffff;strokeColor=#666666;strokeWidth=1.2;fontSize=14.5;fontFamily=Helvetica;fontColor=#111111;" vertex="1" parent="1">
+        <mxGeometry x="1320" y="770.0" width="310" height="160" as="geometry" />
+      </mxCell>
+      <mxCell id="e-dep-payment-money" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;endSize=10;strokeColor=#555555;strokeWidth=1.2;exitX=0;exitY=0.615;exitDx=0;exitDy=0;entryX=0;entryY=0.389;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-payment" target="cls-money">
+        <mxGeometry relative="1" as="geometry">
+          <Array as="points">
+            <mxPoint x="812" y="260.0" />
+            <mxPoint x="812" y="830.0" />
+          </Array>
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e-dep-payment-money-l1" value="«использует»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-dep-payment-money">
+        <mxGeometry x="-0.6" relative="1" as="geometry">
+          <mxPoint x="0" y="-12" as="offset" />
+        </mxGeometry>
+      </mxCell>
+      <mxCell id="e-dep-tariffs-money" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=5 4;endArrow=open;endFill=0;endSize=10;strokeColor=#555555;strokeWidth=1.2;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="cls-tariffs" target="cls-money">
+        <mxGeometry relative="1" as="geometry" />
+      </mxCell>
+      <mxCell id="e-dep-tariffs-money-l1" value="«использует»" style="edgeLabel;html=1;align=center;verticalAlign=middle;resizable=0;points=[];fontSize=12.5;fontColor=#333333;fontFamily=Helvetica;labelBackgroundColor=#ffffff;" vertex="1" connectable="0" parent="e-dep-tariffs-money">
+        <mxGeometry x="0" relative="1" as="geometry">
+          <mxPoint x="0" y="12" as="offset" />
+        </mxGeometry>
+      </mxCell>
+    </root>
+  </mxGraphModel>
+</diagram>
+</mxfile>
