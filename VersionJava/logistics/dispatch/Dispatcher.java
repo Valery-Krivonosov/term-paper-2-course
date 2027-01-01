@@ -25,7 +25,7 @@ import java.util.stream.Stream;
 public class Dispatcher {
     @FunctionalInterface
     public interface PickStrategy {
-        BaseVehicle pick(List<BaseVehicle> fleet, Cargo cargo);
+        BaseVehicle pick(List<BaseVehicle> fleet, Cargo cargo, boolean urgent);
     }
 
     public record CaptureCounts(long byValue, long byReference) {
@@ -38,7 +38,7 @@ public class Dispatcher {
     private double heavyThresholdKg = 5000.0;
 
     public Dispatcher() {
-        this.pickStrategy = Dispatcher::firstSuitable;
+        this.pickStrategy = (fleet, cargo, urgent) -> firstSuitable(fleet, cargo);
     }
 
     public void enqueue(Trip trip) {
@@ -88,6 +88,10 @@ public class Dispatcher {
 
     public void setSurcharge(String destination, Money surcharge) {
         surchargeByDestination.put(destination, surcharge);
+    }
+
+    public boolean removeSurcharge(String destination) {
+        return surchargeByDestination.remove(destination) != null;
     }
 
     public Money surchargeFor(String destination) {
@@ -207,7 +211,11 @@ public class Dispatcher {
     }
 
     public BaseVehicle pickVehicle(List<BaseVehicle> fleet, Cargo cargo) {
-        return pickStrategy == null ? null : pickStrategy.pick(fleet, cargo);
+        return pickVehicle(fleet, cargo, false);
+    }
+
+    public BaseVehicle pickVehicle(List<BaseVehicle> fleet, Cargo cargo, boolean urgent) {
+        return pickStrategy == null ? null : pickStrategy.pick(fleet, cargo, urgent);
     }
 
     public void setPickStrategy(PickStrategy strategy) {

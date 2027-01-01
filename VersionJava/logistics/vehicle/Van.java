@@ -11,13 +11,11 @@ public final class Van extends BaseVehicle implements Assignable {
     public Van(String plateNumber, double capacity, int year, double volume) {
         super(plateNumber, capacity, year);
         this.volume = volume;
-        System.out.println("[Van] constructor: " + getType() + " id=" + getId());
     }
 
     public Van(Van other) {
         super(other);
         this.volume = other.volume;
-        System.out.println("[Van] copy constructor: id=" + getId());
     }
 
     @Override
@@ -26,18 +24,17 @@ public final class Van extends BaseVehicle implements Assignable {
     }
 
     @Override
-    public boolean passInspection() {
-        if (getState() == State.IN_REPAIR) return false;
-        return (year >= 2015) && (volume > 5.5);
-    }
-
-    @Override
     public String describe() {
-        return "Фургон, Госномер: " + getPlateNumber() +
+        String stateStr = switch (getState()) {
+            case AVAILABLE -> "Свободен";
+            case ON_TRIP -> "В рейсе";
+            case IN_REPAIR -> "На техосмотре";
+        };
+        return "ID: " + getId() + ", Фургон, Госномер: " + getPlateNumber() +
                ", Тоннаж: " + getCapacity() + "т, " +
                "Год: " + year + ", " +
                "Объем: " + volume + " кубических метров, " +
-               "Состояние: " + (getState() == State.IN_REPAIR ? "В ремонте" : "Готов к работе");
+               "Состояние: " + stateStr;
     }
 
     @Override
@@ -51,9 +48,13 @@ public final class Van extends BaseVehicle implements Assignable {
     }
 
     @Override
+    public boolean canCarry(Cargo cargo) {
+        return cargo.getWeightKg() <= getCapacity() * 1000.0;
+    }
+
+    @Override
     public boolean canTake(Cargo cargo) {
-        return getState() == State.AVAILABLE
-            && cargo.getWeightKg() <= getCapacity() * 1000.0;
+        return getState() == State.AVAILABLE && canCarry(cargo);
     }
 
     @Override

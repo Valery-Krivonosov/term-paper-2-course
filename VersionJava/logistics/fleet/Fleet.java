@@ -1,11 +1,12 @@
 package logistics.fleet;
 
-import logistics.Assignable;
+import logistics.vehicle.BaseVehicle;
+
 import java.util.ArrayList;
 import java.util.List;
 
 
-public class Fleet<T extends Assignable> {
+public class Fleet<T extends BaseVehicle> {
     private final String name;
     private final List<T> items = new ArrayList<>();
 
@@ -21,12 +22,18 @@ public class Fleet<T extends Assignable> {
         return items.get(index);
     }
 
+    public List<T> items() {
+        return items;
+    }
+
     public int size() {
         return items.size();
     }
 
     public int countAvailable() {
-        return (int) items.stream().filter(Assignable::isAvailable).count();
+        return (int) items.stream()
+                .filter(item -> item.getState() == BaseVehicle.State.AVAILABLE)
+                .count();
     }
 
     public List<T> releaseAll() {

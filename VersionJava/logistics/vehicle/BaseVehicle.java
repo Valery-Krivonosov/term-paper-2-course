@@ -14,6 +14,7 @@ public abstract class BaseVehicle implements Comparable<BaseVehicle>{
     private int id;
     private State state;
     private String docs; 
+    private boolean inspectionPassed = true;
 
     protected String plateNumber;
     protected double capacity;
@@ -27,7 +28,6 @@ public abstract class BaseVehicle implements Comparable<BaseVehicle>{
         this.id = generateId(capacity);
         this.state = State.AVAILABLE;
         this.docs = "Пусто";
-        System.out.println("[BaseVehicle] constructor: id=" + id);
     }
 
     public BaseVehicle(BaseVehicle other) {
@@ -37,7 +37,7 @@ public abstract class BaseVehicle implements Comparable<BaseVehicle>{
         this.id = other.id;
         this.state = other.state;
         this.docs = other.docs; 
-        System.out.println("[BaseVehicle] copy constructor: id=" + id);
+        this.inspectionPassed = other.inspectionPassed;        
     }
 
     private static int generateId(double capacity) {
@@ -59,8 +59,15 @@ public abstract class BaseVehicle implements Comparable<BaseVehicle>{
     }
 
     public abstract String getType();
-    public abstract boolean passInspection();
     public abstract BaseVehicle cloneVehicle();
+
+    public boolean passInspection() {
+        return inspectionPassed && state != State.IN_REPAIR;
+    }
+
+    public void setInspectionPassed(boolean passed) {
+        this.inspectionPassed = passed;
+    }
 
     public String describe() {
         return header();

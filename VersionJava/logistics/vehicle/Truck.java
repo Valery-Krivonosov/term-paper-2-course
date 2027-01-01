@@ -14,14 +14,12 @@ public class Truck extends BaseVehicle implements Assignable {
         super(plateNumber, capacity, year);
         this.axles = axles;
         this.policy = policy;
-        System.out.println("[Truck] constructor: " + getType() + " id=" + getId());
     }
 
     public Truck(Truck other) {
         super(other);
         this.axles = other.axles;
         this.policy = other.policy;
-        System.out.println("[Truck] copy constructor: id=" + getId());
     }
 
     @Override
@@ -30,14 +28,9 @@ public class Truck extends BaseVehicle implements Assignable {
     }
 
     @Override
-    public boolean passInspection() {
-        if (getState() == State.IN_REPAIR) return false;
-        return (year >= 2015) && (axles >= 3);
-    }
-
-    @Override
     public String describe() {
-        return super.describe() + ", Осей: " + axles + ", Год: " + year;
+        return super.describe() + ", Осей: " + axles
+                + ", Допуск груза: " + (policy != null ? policy.name() : "не задан");
     }
 
     @Override 
@@ -48,6 +41,11 @@ public class Truck extends BaseVehicle implements Assignable {
     @Override
     public BaseVehicle cloneVehicle() {
         return new Truck(this);
+    }
+
+    @Override
+    public boolean canCarry(Cargo cargo) {
+        return policy != null && policy.accepts(cargo, getCapacity());
     }
 
     @Override
